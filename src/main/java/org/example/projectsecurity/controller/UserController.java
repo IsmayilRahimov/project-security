@@ -13,12 +13,12 @@ public class UserController {
     @GetMapping("/index")
 
     public String index() {
-        return " Welcome Index";
+        return " Bu seyfe her kes ucun aciqdir:";
     }
 
     @GetMapping("/dashboard")
 
     public String dashboard() {
-        return "Welcome Dashboard";
+        return "Bu seyfeni yalniz login edenler gore biler :";
     }
 }
