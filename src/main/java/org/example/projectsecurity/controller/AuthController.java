@@ -18,10 +18,6 @@ public class AuthController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @GetMapping("/signup")
-    public String signup() {
-        return "Signup";
-    }
 
     @PostMapping("/signup")
 

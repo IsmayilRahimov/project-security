@@ -31,12 +31,17 @@ public class SecurtiyConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/index").permitAll()// index seyfesi aciqdir her kes gire biler
+                        .requestMatchers("/index", "/login", "signup").permitAll()// index her kes gire biler
                         .requestMatchers("/dashboard").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/admin").hasRole("ADMIN")
                         .anyRequest().authenticated() // qalan pathlere ancaq login
                 )
-                .httpBasic(Customizer.withDefaults());
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/dashboard")
+                        .permitAll()
+                )
+                .logout(logout -> logout.permitAll());
         return http.build();
     }
 
