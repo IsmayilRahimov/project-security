@@ -21,4 +21,9 @@ public class UserController {
     public String dashboard() {
         return "Bu seyfeni yalniz login edenler gore biler :";
     }
+
+    @GetMapping("/admin")
+    public String adminPage() {
+        return "Bu Seyfe Admine mexsusdur";
+    }
 }
