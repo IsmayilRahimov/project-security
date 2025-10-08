@@ -24,7 +24,7 @@ public class SecurtiyConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/index").permitAll()// index seyfesi aciqdir her kes gire biler
-                        .requestMatchers("/dashboard").hasRole("USER")
+                        .requestMatchers("/dashboard").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/admin").hasRole("ADMIN")
                         .anyRequest().authenticated() // qalan pathlere ancaq login
                 )
@@ -35,24 +35,23 @@ public class SecurtiyConfig {
     @Bean
 
     public InMemoryUserDetailsManager userDetailsService() {
-        UserDetails user = User.withDefaultPasswordEncoder()
+        UserDetails user = User.builder()
                 .username("Eli")
-                .password("1234")
+                .password(new BCryptPasswordEncoder().encode("1234"))
                 .roles("USER")
                 .build();
-        UserDetails admin = User.withDefaultPasswordEncoder()
+        UserDetails admin = User.builder()
                 .username("Admin")
-                .password("1234")
+                .password(new BCryptPasswordEncoder().encode("1234"))
                 .roles("ADMIN")
                 .build();
-        return new InMemoryUserDetailsManager(user);
+        return new InMemoryUserDetailsManager(admin, user);
     }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
 
 
 }

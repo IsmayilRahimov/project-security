@@ -19,7 +19,7 @@ public class UserController {
     @GetMapping("/dashboard")
 
     public String dashboard() {
-        return "Bu seyfeni yalniz login edenler gore biler :";
+        return "Bu seyfeni yalniz login edenler ve Adminler gore biler :";
     }
 
     @GetMapping("/admin")
